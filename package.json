@@ -1,7 +1,7 @@
 {
   "license": "MIT",
   "scripts": {
-    "postinstall": "cd packages/vscode-host && yarn",
+    "postinstall": "node ./scripts/postinstall.js",
     "watch": "pnpm --filter './packages/**' watch",
     "build": "pnpm --filter './packages/**' build && cd packages/vscode-host && yarn build",
     "serve": "run-p serve:**",
@@ -46,6 +46,6 @@
   },
   "engines": {
     "node": "^18.x",
-    "pnpm": ">=7.0.0"
+    "pnpm": ">=9.0.0"
   }
 }
