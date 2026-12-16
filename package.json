@@ -3,6 +3,7 @@
   "scripts": {
     "postinstall": "cd packages/vscode-host && yarn",
     "watch": "pnpm --filter './packages/**' watch",
+    "dev:quick": "pnpm --filter ethereum-viewer dev:quick",
     "build": "pnpm --filter './packages/**' build && cd packages/vscode-host && yarn build",
     "serve": "run-p serve:**",
     "serve:host": "cd packages/vscode-host && yarn serve",

@@ -9,3 +9,5 @@ out
 
 .vercel
 packages/vscode-host/vscode-web
+
+.env
