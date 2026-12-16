@@ -47,6 +47,29 @@ After introducing changes to `packages/ethereum-viewer` run
 
 Btw. this will be improved soon ;)
 
+## Quick dev mode
+
+For changes to `packages/ethereum-viewer` only. This skips the VS Code clone and
+compile, Yarn and the certs: webpack watches the extension, and a small proxy
+(`packages/ethereum-viewer/scripts/quick-dev-server.js`) serves the deployed
+host from https://code.deth.net on http://localhost:3000, with the
+`ethereum-viewer` extension swapped for your local build. Same VS Code build,
+theme, settings, hidden UI and Solidity/Vyper extensions as production.
+
+```
+pnpm install
+DETH_EXPLORER=fraxscan DETH_ADDRESS=0x... pnpm dev:quick
+```
+
+Open http://localhost:3000, which redirects to the contract from the env vars,
+or any URL the production site takes, such as
+http://localhost:3000/address/0x6b175474e89094c44da98b954eedeac495271d0f?explorer=etherscan.
+After saving a change, reload the page. See `.env.example` for the env vars;
+`PORT` and `DETH_QUICK_UPSTREAM` are optional.
+
+Not covered: local changes to `vscode-host` (you get the deployed one) and
+`entrypoint`. Needs network access to code.deth.net.
+
 ## Production build
 
 Note: full, production build of VSCode host is painfully slow and takes ~0.5h
